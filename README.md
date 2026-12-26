@@ -73,7 +73,7 @@ git clone https://github.com/NOXUR10/LangChain-Multi-Agent-Research-System.git
 cd LangChain-Multi-Agent-Research-System
 
 conda create -n langagent python=3.12 -y
-conda activate langagent
+conda activate langagent-modern
 
 python -m pip install --upgrade pip
 pip install -r requirements.txt
