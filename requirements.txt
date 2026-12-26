@@ -1,0 +1,17 @@
+
+# AI Agents - LangChain
+langchain>=1.4.7
+langchain-openrouter>=0.3.1
+
+# User Interface
+streamlit
+
+# Web Search
+ddgs>=9.16.1
+
+# Web Scraping
+beautifulsoup4>=4.15.0
+readability-lxml
+trafilatura>=2.4.0
+requests
+lxml
