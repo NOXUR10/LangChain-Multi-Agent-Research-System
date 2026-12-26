@@ -8,18 +8,30 @@ from bs4 import BeautifulSoup
 from readability import Document
 import trafilatura
 import re
+import time
+from ddgs import DDGS
+from ddgs.exceptions import DDGSException
 
 load_dotenv()
 console = Console()
 
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
-WEATHERSTACK_API_KEY = os.getenv("WEATHERSTACK_API_KEY")
+
+def search_with_retry(query: str, attempts: int = 3):
+    for attempt in range(attempts):
+        try:
+            return DDGS(timeout=20).text(query, max_results=5)
+        except DDGSException:  # includes timeouts and "no results"
+            if attempt < attempts - 1:
+                time.sleep(2 * (attempt + 1))
+    return []
 
 @tool
 def web_search(query : str) -> str:
     """Search the web using DuckDuckGo."""
-    results = DDGS().text(query, max_results=5) # 5 relivant sources from the internet
-
+    results = search_with_retry(query)
+    if not results:
+        return "Search failed: no results. Do not answer from memory; say the search failed."
     console.print("[bold green]Agent started successfully![/bold green]")
     console.log("Searching for information...")
     # console.print(results)
